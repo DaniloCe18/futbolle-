@@ -4,7 +4,7 @@ Proyecto Final Individual — Desarrollo y Arquitecturas Web 2026 (UAI).
 
 Futbolle es un juego estilo *Wordle* de futbolistas: el sistema elige un jugador secreto obtenido desde la API de la cátedra, y el usuario debe adivinarlo en un máximo de **8 intentos**, recibiendo pistas visuales (colores y flechas) por cada atributo comparado.
 
-🔗 **Jugar online:** `https://<tu-usuario>.github.io/<tu-repo>/` (actualizar este link antes de la entrega).
+🔗 **Jugar online:** https://daniloce18.github.io/futbolle-/
 
 ## Cómo se juega
 
