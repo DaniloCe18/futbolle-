@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futbolle - Contacto</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="encabezado-sitio">
+        <div class="encabezado-interno">
+            <a class="logo" href="index.html">Futbolle</a>
+            <nav class="nav-principal">
+                <a class="enlace-nav" href="index.html">Jugar</a>
+                <a class="enlace-nav esta-activo" href="contacto.html">Contacto</a>
+            </nav>
+            <div class="acciones-encabezado">
+                <button id="botonCambiarTema" class="boton-icono" type="button" aria-label="Cambiar tema claro u oscuro">◐</button>
+                <a id="enlaceGithub" class="boton-icono" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="Ver repositorio en GitHub">◇</a>
+            </div>
+        </div>
+    </header>
+    <main class="principal-juego">
+        <section class="panel-contacto">
+            <h1>Contacto</h1>
+            <p class="texto-inicio">¿Encontraste un error o tenés una sugerencia? Escribinos y se abrirá tu cliente de mail predeterminado.</p>
+            <form id="formularioContacto" class="formulario-contacto" novalidate="novalidate">
+                <div>
+                    <label for="campoNombreContacto">Nombre</label>
+                    <input id="campoNombreContacto" type="text" placeholder="Nombre y apellido">
+                    <span id="errorNombreContacto" class="error-campo"></span>
+                </div>
+                <div>
+                    <label for="campoMailContacto">Mail</label>
+                    <input id="campoMailContacto" type="text" placeholder="tu@mail.com">
+                    <span id="errorMailContacto" class="error-campo"></span>
+                </div>
+                <div>
+                    <label for="campoMensajeContacto">Mensaje</label>
+                    <textarea id="campoMensajeContacto" class="area-texto-contacto" placeholder="Contanos qué pasó..."></textarea>
+                    <span id="errorMensajeContacto" class="error-campo"></span>
+                </div>
+                <button id="botonEnviarContacto" class="boton-primario" type="submit">Enviar mensaje</button>
+            </form>
+        </section>
+    </main>
+    <div id="modalError" class="fondo-modal esta-oculto">
+        <div class="caja-modal" role="dialog" aria-modal="true">
+            <h2 class="titulo-modal">Revisá el formulario</h2>
+            <p id="mensajeModalError" class="mensaje-modal"></p>
+            <div class="acciones-modal">
+                <button id="botonCerrarModalError" class="boton-primario" type="button">Entendido</button>
+            </div>
+        </div>
+    </div>
+    <footer class="pie-sitio">
+        <p>Proyecto final individual - Desarrollo y Arquitecturas Web 2026 - Universidad Abierta Interamericana</p>
+    </footer>
+    <script src="js/configuracion.js"></script>
+    <script src="js/utilidades.js"></script>
+    <script src="js/almacenamiento.js"></script>
+    <script src="js/tema.js"></script>
+    <script src="js/contacto.js"></script>
+</body>
+</html>

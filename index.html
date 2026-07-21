@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futbolle - Adivina al futbolista</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="encabezado-sitio">
+        <div class="encabezado-interno">
+            <a class="logo" href="index.html">Futbolle</a>
+            <nav class="nav-principal">
+                <a class="enlace-nav esta-activo" href="index.html">Jugar</a>
+                <a class="enlace-nav" href="contacto.html">Contacto</a>
+            </nav>
+            <div class="acciones-encabezado">
+                <button id="botonCambiarTema" class="boton-icono" type="button" aria-label="Cambiar tema claro u oscuro">◐</button>
+                <button id="botonHistorial" class="boton-icono" type="button" aria-label="Ver historial de partidas">☰</button>
+                <a id="enlaceGithub" class="boton-icono" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="Ver repositorio en GitHub">◇</a>
+            </div>
+        </div>
+    </header>
+    <main class="principal-juego">
+        <section id="panelInicio" class="panel-inicio">
+            <h1>Futbolle</h1>
+            <p class="texto-inicio">Adiviná al futbolista secreto en 8 intentos o menos. Escribí un nombre y compará nacionalidad, club, posición, edad, overall y altura.</p>
+            <p class="aviso-inicio">Los datos de los jugadores provienen de un dataset estilo FIFA provisto por la cátedra. El club mostrado puede no reflejar el equipo actual del jugador en la vida real.</p>
+            <p id="valorMarcadorInicio" class="marcador-inicio">Marcador global: 0 victorias - 0 derrotas</p>
+            <form id="formularioInicio" class="formulario-inicio" novalidate="novalidate">
+                <div>
+                    <label for="campoNombreJugador">Tu nombre</label>
+                    <input id="campoNombreJugador" type="text" placeholder="Ingresá tu nombre">
+                    <span id="errorNombreJugador" class="error-campo"></span>
+                </div>
+                <div>
+                    <label for="selectorDificultad">Dificultad</label>
+                    <select id="selectorDificultad">
+                        <option value="facil">Fácil - foto desenfocada que se revela</option>
+                        <option value="medio" selected="selected">Medio - se revelan atributos con el tiempo</option>
+                        <option value="dificil">Difícil - sin pistas adicionales</option>
+                    </select>
+                </div>
+                <button id="botonComenzarPartida" class="boton-primario" type="submit">Comenzar partida</button>
+            </form>
+        </section>
+        <section id="panelJuego" class="panel-juego esta-oculto">
+            <div class="barra-estado-juego">
+                <div class="item-estado">
+                    <span class="etiqueta-estado">Intentos restantes</span>
+                    <span id="valorIntentosRestantes" class="valor-estado">8</span>
+                </div>
+                <div class="item-estado">
+                    <span class="etiqueta-estado">Tiempo</span>
+                    <span id="valorTiempo" class="valor-estado">00:00</span>
+                </div>
+                <div class="item-estado">
+                    <span class="etiqueta-estado">Dificultad</span>
+                    <span id="valorDificultad" class="valor-estado">-</span>
+                </div>
+                <div class="item-estado">
+                    <span class="etiqueta-estado">Marcador</span>
+                    <span id="valorMarcador" class="valor-estado">0V - 0D</span>
+                </div>
+                <button id="botonReiniciar" class="boton-secundario" type="button">Nueva partida</button>
+            </div>
+            <div id="contenedorFotoPista" class="contenedor-foto-pista esta-oculto">
+                <img id="imagenFotoPista" class="imagen-foto-pista" src="" alt="Foto desenfocada del jugador secreto" referrerpolicy="no-referrer">
+            </div>
+            <div id="contenedorPistasReveladas" class="contenedor-pistas-reveladas esta-oculto">
+                <ul id="listaPistasReveladas" class="lista-pistas-reveladas"></ul>
+            </div>
+            <div class="contenedor-formulario-intento">
+                <div class="contenedor-autocompletado">
+                    <label for="campoBusqueda">Nombre del jugador</label>
+                    <input id="campoBusqueda" class="campo-busqueda" type="text" autocomplete="off" placeholder="Escribí al menos 2 letras...">
+                    <ul id="listaSugerencias" class="lista-sugerencias esta-oculto"></ul>
+                </div>
+                <button id="botonAdivinar" class="boton-primario" type="button">Adivinar</button>
+            </div>
+            <div class="contenedor-tablero">
+                <div class="encabezado-tablero" aria-hidden="true">
+                    <span class="celda-encabezado-tablero">Jugador</span>
+                    <span class="celda-encabezado-tablero">Nacionalidad</span>
+                    <span class="celda-encabezado-tablero">Club</span>
+                    <span class="celda-encabezado-tablero">Posición</span>
+                    <span class="celda-encabezado-tablero">Edad</span>
+                    <span class="celda-encabezado-tablero">Overall</span>
+                    <span class="celda-encabezado-tablero">Altura</span>
+                </div>
+                <div id="tableroIntentos" class="tablero-intentos"></div>
+            </div>
+        </section>
+    </main>
+    <div id="modalResultado" class="fondo-modal esta-oculto">
+        <div class="caja-modal" role="dialog" aria-modal="true">
+            <img id="fotoModalResultado" class="foto-modal-resultado" src="" alt="Foto del jugador secreto" referrerpolicy="no-referrer">
+            <h2 id="tituloModalResultado" class="titulo-modal"></h2>
+            <p id="mensajeModalResultado" class="mensaje-modal"></p>
+            <p id="puntajeModalResultado" class="puntaje-modal"></p>
+            <div class="acciones-modal">
+                <button id="botonCerrarModalResultado" class="boton-secundario" type="button">Cerrar</button>
+                <button id="botonJugarDeNuevo" class="boton-primario" type="button">Jugar de nuevo</button>
+            </div>
+        </div>
+    </div>
+    <div id="modalError" class="fondo-modal esta-oculto">
+        <div class="caja-modal" role="dialog" aria-modal="true">
+            <h2 class="titulo-modal">Ups, algo salió mal</h2>
+            <p id="mensajeModalError" class="mensaje-modal"></p>
+            <div class="acciones-modal">
+                <button id="botonCerrarModalError" class="boton-primario" type="button">Entendido</button>
+            </div>
+        </div>
+    </div>
+    <div id="modalHistorial" class="fondo-modal esta-oculto">
+        <div class="caja-modal caja-modal-ancha" role="dialog" aria-modal="true">
+            <h2 class="titulo-modal">Historial de partidas</h2>
+            <div class="controles-historial">
+                <label for="selectorOrdenHistorial">Ordenar por</label>
+                <select id="selectorOrdenHistorial">
+                    <option value="fecha">Fecha</option>
+                    <option value="intentos">Cantidad de intentos</option>
+                </select>
+            </div>
+            <ul id="listaHistorial" class="lista-historial"></ul>
+            <div class="acciones-modal">
+                <button id="botonCerrarModalHistorial" class="boton-secundario" type="button">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    <footer class="pie-sitio">
+        <p>Proyecto final individual - Desarrollo y Arquitecturas Web 2026 - Universidad Abierta Interamericana</p>
+    </footer>
+    <script src="js/configuracion.js"></script>
+    <script src="js/utilidades.js"></script>
+    <script src="js/almacenamiento.js"></script>
+    <script src="js/tema.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/juego.js"></script>
+    <script src="js/interfaz.js"></script>
+    <script src="js/eventos.js"></script>
+    <script src="js/inicio.js"></script>
+</body>
+</html>
