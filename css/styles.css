@@ -586,4 +586,8 @@ label {
     .caja-modal {
         padding: 22px;
     }
+    #selectorDificultad {
+        font-size: 0.9rem;
+        padding-right: 8px;
+    }
 }
